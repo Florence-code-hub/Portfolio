@@ -1,0 +1,1166 @@
+/* --- Global Reset & Variables --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Poppins', sans-serif;
+  --color-text-dark: #1a1a1a;
+  --color-text-light: #666666;
+  --color-accent: #d882f0; /* Matches the purple tint in the image */
+  --color-bg-watermark: #f2f2f2;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #ffffff;
+  color: var(--color-text-dark);
+  overflow-x: hidden;
+}
+
+/* --- Header & Navigation --- */
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.logo {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 8px 12px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 4px;
+  line-height: 1.2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menu-toggle .bar {
+  width: 25px;
+  height: 2px;
+  background-color: #000000;
+  transition: 0.3s;
+}
+
+/* --- About Section Layout --- */
+.about-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 5% 60px 5%;
+}
+
+/* Faded huge background text */
+.watermark-bg {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-serif);
+  font-size: 28vw;
+  font-weight: 700;
+  color: var(--color-bg-watermark);
+  z-index: 1;
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* Main Split Grid Container */
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 8%;
+  align-items: center;
+}
+
+/* Left Image Box */
+.image-wrapper img {
+  width: 100%;
+  height: auto;
+  max-height: 550px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Right Content Box */
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.name-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 40px;
+}
+
+/* Bio Row Flex Grid */
+.bio-container {
+  display: flex;
+  gap: 40px;
+}
+
+/* Vertical text column */
+.vertical-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--color-text-light);
+  font-weight: 500;
+}
+
+.vertical-label span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.vertical-label .line {
+  width: 1px;
+  height: 50px;
+  background-color: var(--color-text-light);
+}
+
+/* Text Content & Social Paragraph */
+.bio-content {
+  flex: 1;
+}
+
+.bio-text {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--color-text-light);
+  margin-bottom: 30px;
+}
+
+.highlight {
+  color: var(--color-accent);
+}
+
+/* Icons */
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e0e0e0;
+  border-radius: 50%;
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  border-color: var(--color-accent);
+}
+
+/* --- Responsive Layout Breaks --- */
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .watermark-bg {
+    font-size: 35vw;
+    top: 2%;
+  }
+
+  .image-wrapper img {
+    max-height: 400px;
+  }
+}
+
+/* --- Services Section Styles --- */
+.services-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 5% 80px 5%;
+  background-color: #ffffff; /* Keeps uniform section spacing matching the previous code */
+}
+
+/* Watermark adjustments for "Services" string length */
+.services-watermark {
+  font-size: 24vw;
+  top: 0%;
+}
+
+.section-header {
+  margin-bottom: 50px;
+}
+
+.sub-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #999999;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 400;
+  color: var(--color-text-dark);
+}
+
+.services-layout {
+  display: flex;
+  gap: 40px;
+}
+
+/* Skills Categories Grid Setup */
+.skills-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 50px 40px;
+}
+
+.skill-category h3 {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--color-text-dark);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.skill-category ul {
+  list-style: none;
+}
+
+.skill-category li {
+  font-size: 14px;
+  line-height: 2.2;
+  color: #888888;
+  position: relative;
+  padding-left: 15px;
+}
+
+/* Custom list dots from original design framing */
+.skill-category li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #b0b0b0;
+}
+
+/* --- Services Responsive Fixes --- */
+@media (max-width: 900px) {
+  .services-section {
+    padding-top: 60px;
+  }
+  
+  .services-layout {
+    gap: 20px;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr; /* Stack skill items in a single column on mobile screens */
+    gap: 35px;
+  }
+  
+  .services-watermark {
+    font-size: 30vw;
+    top: -2%;
+  }
+}
+
+/* --- Master Works Section Container --- */
+.works-section {
+  position: relative;
+  width: 100%;
+  background-color: #ffffff;
+  padding: 100px 0; /* Vertical breathing space without boxing structural sides */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Integrated Overlapping Title Block */
+.works-header-block {
+  position: relative;
+  width: 100%;
+  height: 220px; /* Locked alignment track to handle text overlay levels cleanly */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.works-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-serif);
+  font-size: clamp(8rem, 16vw, 18rem);
+  font-weight: 700;
+  color: #f2f2f2;
+  z-index: 1;
+  letter-spacing: -2px;
+  user-select: none;
+}
+
+.works-titles {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.works-titles .sub-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #999999;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.works-titles .section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 400;
+  color: var(--color-text-dark);
+}
+
+/* --- Asymmetric Layout Engine --- */
+.works-grid-layout {
+  display: grid;
+  grid-template-columns: 10% 85%; /* Exactly replicates the wide-bleed sidebar layout */
+  width: 100%;
+  padding-right: 5%; /* Blends flush right margin edge padding rules */
+  align-items: start;
+}
+
+/* Left Vertical Track */
+.vertical-track {
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+}
+
+/* Main Content Track */
+.works-content-track {
+  width: 100%;
+}
+
+/* Gray Showcase Outer Box Container */
+.showcase-card {
+  position: relative;
+  width: 100%;
+  background-color: #f1f3f6; /* Matches design's studio gray background tone */
+  padding: 2% 2%; /* Internal padding to dynamically scale mockup sizes proportionally */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.showcase-card img {
+  width: 100%;
+  max-width: 1050px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Centered Project White Badge Box */
+.project-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ffffff;
+  padding: 30px 65px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+}
+
+.project-badge .badge-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  color: var(--color-text-dark);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* Lower Text Area Styling (Centered under the Card Component) */
+.project-meta-area {
+  max-width: 540px;
+  margin: 50px auto 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.project-desc {
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: #8c8c8c;
+  font-weight: 400;
+}
+
+/* Clean Custom Details Anchor Link Line layout */
+.view-details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+}
+
+.view-details-link .link-line {
+  width: 25px;
+  height: 1.5px;
+  background-color: #1a1a1a;
+}
+
+.view-details-link .link-text {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #1a1a1a;
+}
+
+/* --- Responsive Adaptations --- */
+@media (max-width: 900px) {
+  .works-grid-layout {
+    grid-template-columns: 1fr;
+    padding: 0 5%;
+  }
+
+  .vertical-track {
+    display: none; /* Displaces secondary accent structural sidebar trackers on compact monitors */
+  }
+
+  .showcase-card {
+    padding: 40px 20px;
+  }
+
+  .project-badge {
+    padding: 20px 40px;
+  }
+
+  .project-meta-area {
+    margin-top: 35px;
+  }
+}
+
+/* --- Multi-Project Structural Spacing --- */
+.works-content-track {
+  display: flex;
+  flex-direction: column;
+  gap: 100px; /* Generates a clean spatial gap between cascaded project listings */
+}
+
+.project-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Optional: Smooth fade-in hover effect on the card image */
+.showcase-card img {
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.showcase-card:hover img {
+  transform: scale(1.02); /* Creates a subtle cinematic lift effect when hovering over the item */
+}
+
+/* --- Responsive Project Layout Gaps --- */
+@media (max-width: 900px) {
+  .works-content-track {
+    gap: 70px;
+  }
+}
+
+/* --- Blog Section Main Container --- */
+.blog-section {
+  position: relative;
+  width: 100%;
+  background-color: #ffffff;
+  padding: 100px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Integrated Header Layout with Arrows */
+.blog-header-block {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.blog-watermark {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-serif);
+  font-size: clamp(8rem, 16vw, 18rem);
+  font-weight: 700;
+  color: #f2f2f2;
+  z-index: 1;
+  letter-spacing: -2px;
+}
+
+.blog-titles {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.blog-titles .sub-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #999999;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.blog-titles .section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 400;
+  color: var(--color-text-dark);
+  margin-bottom: 25px;
+}
+
+/* Carousel Control Elements */
+.carousel-arrows {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.arrow-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #1a1a1a;
+  cursor: pointer;
+  padding: 5px 10px;
+  transition: opacity 0.2s ease;
+}
+
+.arrow-btn:hover {
+  opacity: 0.5;
+}
+
+/* --- Layout Engine Connection --- */
+.blog-grid-layout {
+  display: grid;
+  grid-template-columns: 10% 85%; /* Keeps perfect grid continuity with Works track width specifications */
+  width: 100%;
+  padding-right: 5%;
+}
+
+.blog-content-track {
+  width: 100%;
+}
+
+/* 3-Column Post Grid Layout */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  width: 100%;
+}
+
+/* Post Card Elements Setup */
+.post-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.post-thumb {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.post-thumb img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5; /* Forces identical structural aspect scaling weights across dynamic imagery elements */
+  object-fit: cover;
+  display: block;
+}
+
+/* Floating Clean Minimalist Badge Details Layer */
+.post-date {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-color: #fcebe6; /* Light pastel coral/pink tone matching image card tag accents */
+  color: #666666;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  padding: 10px 20px;
+  text-transform: uppercase;
+}
+
+/* Post Metadata Content Layout Block */
+.post-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.post-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.post-title a {
+  text-decoration: none;
+  color: var(--color-text-dark);
+  transition: color 0.2s ease;
+}
+
+.post-title a:hover {
+  color: var(--color-accent);
+}
+
+.post-excerpt {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #999999;
+  font-weight: 400;
+}
+
+/* --- Asymmetrical Design Adjustments (Pictured in Center Card Column alignment quirks) --- */
+.alternative-alignment {
+  padding-top: 40px; /* Shifts the center item lower to replicate the layout variance shown in original image */
+}
+
+/* --- Blog Section Responsive Breakpoints --- */
+@media (max-width: 1024px) {
+  .posts-grid {
+    grid-template-columns: repeat(2, 1fr); /* Break down columns cleanly to prevent typography clamping overlap bugs */
+  }
+  .alternative-alignment {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .blog-grid-layout {
+    grid-template-columns: 1fr;
+    padding: 0 5%;
+  }
+
+  .posts-grid {
+    grid-template-columns: 1fr; /* Pure linear stream down for simple smartphone reading visibility */
+    gap: 50px;
+  }
+}
+
+/* --- Contact Section Theme Alignment --- */
+.contact-section {
+  position: relative;
+  width: 100%;
+  background-color: #ffffff; /* Keeps uniform light background matching previous sections */
+  padding: 100px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Watermark adjustments for background alignment */
+.contact-watermark {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-serif);
+  font-size: clamp(8rem, 16vw, 18rem);
+  font-weight: 700;
+  color: #f2f2f2;
+  z-index: 1;
+  letter-spacing: -2px;
+}
+
+/* --- Asymmetric Grid Framework Layout --- */
+.contact-grid-layout {
+  display: grid;
+  grid-template-columns: 10% 85%; /* Keeps perfect continuity with the Works/Blog sections */
+  width: 100%;
+  padding-right: 5%;
+  position: relative;
+  z-index: 2;
+}
+
+.contact-content-track {
+  width: 100%;
+}
+
+.contact-header-block {
+  margin-bottom: 50px;
+}
+
+.contact-header-block .sub-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #999999;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.contact-header-block .section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 400;
+  color: var(--color-text-dark);
+}
+
+/* --- Form Fields Styled to Match Your Portfolio Theme --- */
+.portfolio-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+}
+
+.form-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+/* Underlined minimalist look to match the original editorial design layout */
+.portfolio-contact-form input,
+.portfolio-contact-form textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #dbdbdb; /* Clean theme line separator */
+  padding: 15px 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--color-text-dark);
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.portfolio-contact-form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+/* Interactive line color change on input focus */
+.portfolio-contact-form input:focus,
+.portfolio-contact-form textarea:focus {
+  border-bottom-color: var(--color-text-dark);
+}
+
+.portfolio-contact-form input::placeholder,
+.portfolio-contact-form textarea::placeholder {
+  color: #b3b3b3;
+}
+
+/* --- Action Button Matching Theme Button Style --- */
+.form-action-wrap {
+  margin-top: 20px;
+}
+
+.submit-details-btn {
+  background: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  padding: 10px 0;
+}
+
+.submit-details-btn .btn-line {
+  width: 25px;
+  height: 1.5px;
+  background-color: var(--color-text-dark);
+  transition: width 0.3s ease;
+}
+
+.submit-details-btn .btn-text {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--color-text-dark);
+}
+
+/* Interactive hover adjustments */
+.submit-details-btn:hover .btn-line {
+  width: 45px;
+}
+
+.submit-details-btn:hover .btn-text {
+  color: var(--color-accent);
+}
+
+/* --- Contact Section Responsive Breaks --- */
+@media (max-width: 768px) {
+  .contact-grid-layout {
+    grid-template-columns: 1fr;
+    padding: 0 5%;
+  }
+
+  .form-fields-grid {
+    grid-template-columns: 1fr; /* Stacks inputs vertically on mobile screens */
+    gap: 20px;
+  }
+}
+
+/* --- Contact Section Theme Alignment --- */
+.contact-section {
+  position: relative;
+  width: 100%;
+  background-color: #ffffff;
+  padding: 100px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Watermark adjustments for background alignment */
+.contact-watermark {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-serif);
+  font-size: clamp(8rem, 16vw, 18rem);
+  font-weight: 700;
+  color: #f2f2f2;
+  z-index: 1;
+  letter-spacing: -2px;
+  user-select: none;
+}
+
+/* Base Wrapper to Contain Centered Content Tracking Flow */
+.contact-main-wrapper {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+/* Centered Header Layout Rules */
+.contact-header-block.text-center {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.contact-header-block .sub-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #999999;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.contact-header-block .section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 400;
+  color: var(--color-text-dark);
+}
+
+/* --- Asymmetric Grid Framework Layout --- */
+.contact-grid-layout {
+  display: grid;
+  grid-template-columns: 10% 85%;
+  width: 100%;
+  padding-right: 5%;
+}
+
+.contact-content-track {
+  width: 100%;
+}
+
+/* --- Lighter Boxed Form Fields --- */
+.portfolio-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.form-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* Form inputs styled to a lighter shade than the watermark for subtle separation */
+.portfolio-contact-form input,
+.portfolio-contact-form textarea {
+  width: 100%;
+  background-color: #f9f9f9; /* Adjusted to a lighter, clean off-white tone */
+  border: 1px solid #eeeeee; /* Soft boundary line to preserve structure on white layouts */
+  border-radius: 6px;
+  padding: 18px 20px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--color-text-dark);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.portfolio-contact-form textarea {
+  min-height: 200px;
+  resize: vertical;
+}
+
+/* Focus interactive styling */
+.portfolio-contact-form input:focus,
+.portfolio-contact-form textarea:focus {
+  border-color: #cccccc;
+  background-color: #f4f4f4;
+}
+
+.portfolio-contact-form input::placeholder,
+.portfolio-contact-form textarea::placeholder {
+  color: #b3b3b3;
+}
+
+/* --- Lighter Action Button Style --- */
+.form-action-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.submit-pill-btn {
+  background-color: #f9f9f9; /* Matched exactly to the lighter input field tone */
+  border: 1px solid #eeeeee;
+  color: var(--color-text-dark);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  padding: 16px 50px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover lift transition */
+.submit-pill-btn:hover {
+  background-color: #f4f4f4;
+  border-color: #cccccc;
+  transform: translateY(-1px);
+}
+
+.submit-pill-btn:active {
+  transform: translateY(0);
+}
+
+/* --- Contact Section Responsive Breaks --- */
+@media (max-width: 768px) {
+  .contact-grid-layout {
+    grid-template-columns: 1fr;
+    padding: 0 5%;
+  }
+
+  .form-fields-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .submit-pill-btn {
+    width: 100%;
+  }
+}
+
+/* --- Master Footer Clean Structural Grid --- */
+.portfolio-footer {
+  width: 100%;
+  background-color: #ffffff !important; /* Forces background theme validation overrides */
+  border-top: 1px solid #eeeeee !important;
+  padding: 80px 5% 60px 5% !important;
+  box-sizing: border-box !important;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto !important;
+  display: grid !important;
+  grid-template-columns: 1.2fr 1fr 1fr !important;
+  gap: 50px !important;
+  align-items: start !important;
+}
+
+/* --- Left Column System --- */
+.footer-brand-col {
+  display: block !important; /* Switched away from flexbox layouts to secure structural limits */
+}
+
+.footer-logo {
+  font-family: var(--font-serif) !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #1a1a1a !important;
+  margin-bottom: 50px !important; /* Pushes copyright cleanly down to block baseline levels */
+  text-align: left !important;
+}
+
+.copyright-text {
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+  color: #999999 !important;
+  text-align: left !important;
+  margin: 0 !important;
+}
+
+/* --- Column Typography Title Strings --- */
+.footer-col-title {
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #1a1a1a !important;
+  margin-top: 0 !important;
+  margin-bottom: 25px !important;
+  text-align: left !important;
+}
+
+/* --- Center Column: Hard Block Isolated Layer Fix --- */
+.footer-info-col {
+  display: block !important; /* Displaces complex browser grouping behaviors entirely */
+  text-align: left !important;
+}
+
+.contact-block-item {
+  display: block !important; /* Forces each record into its own isolated layout box line block */
+  width: 100% !important;
+  margin-bottom: 14px !important; /* Consistent vertical distance gap */
+  text-align: left !important;
+}
+
+.contact-anchor-link {
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  color: #666666 !important;
+  text-decoration: none !important; /* Cleans up standard purple browser highlight lines */
+  display: inline-block !important; /* Keeps string items on a clean linear axis */
+}
+
+.contact-anchor-link:hover {
+  color: var(--color-accent) !important;
+}
+
+.emoji-spacer {
+  color: #999999 !important;
+  margin-right: 8px !important; /* Controls uniform spacing from symbol to telephone string variables */
+}
+
+/* --- Right Column: Responsive Vector Social Circle Rails --- */
+.footer-socials-col {
+  display: block !important;
+  text-align: left !important;
+}
+
+.footer-social-links {
+  display: flex !important;
+  gap: 12px !important;
+  align-items: center !important;
+}
+
+.social-circle {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  border: 1px solid #e5e5e5 !important;
+  border-radius: 50% !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Forces interior vector paths to scale properly inside circles */
+.social-circle svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: #666666 !important; /* Understated vector icon palette color */
+  transition: fill 0.2s ease !important;
+}
+
+.social-circle:hover {
+  border-color: #1a1a1a !important;
+  background-color: #f9f9f9 !important;
+}
+
+.social-circle:hover svg {
+  fill: #1a1a1a !important;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+  
+  .footer-logo {
+    margin-bottom: 20px !important;
+  }
+}
